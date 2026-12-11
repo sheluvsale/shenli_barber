@@ -1,0 +1,19 @@
+<!-- PRELOADER: script propio, no depende de que cargue el resto del JS -->
+<div id="loader">
+  <div>
+    <img class="lg" src="/img/logo.jpg" alt="" style="margin:0 auto;border-radius:50%">
+    <div class="pct chrome-text"><span id="pctN">0</span>%</div>
+    <div class="bar"><i id="pctB"></i></div>
+    <div class="mono">Cortes modernos & estilo personalizado</div>
+  </div>
+</div>
+<script is:inline>
+(function(){
+  var l=document.getElementById('loader'),n=document.getElementById('pctN'),b=document.getElementById('pctB'),p=0,fin=false;
+  function done(){if(fin)return;fin=true;n.textContent='100';b.style.width='100%';
+    setTimeout(function(){l.classList.add('done');window.__loaderDone=true;window.dispatchEvent(new Event('loader:done'));
+      setTimeout(function(){l.style.display='none'},1200)},250)}
+  var t=setInterval(function(){p=Math.min(100,p+Math.random()*9+3);n.textContent=Math.floor(p);b.style.width=p+'%';if(p>=100){clearInterval(t);done()}},70);
+  setTimeout(function(){clearInterval(t);done()},4000); // por si los timers van lentos
+})();
+</script>

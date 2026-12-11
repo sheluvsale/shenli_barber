@@ -1,0 +1,29 @@
+---
+import { CONFIG, IG_THUMBS, INSTAGRAM } from '../data/site.js';
+---
+<!-- EQUIPO -->
+<section id="team" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">05 — La crew</div><h2 class="h2">Las manos<br>detrás del <span class="wet chrome-text">fade</span></h2></div>
+      <p class="lead">Elige a tu barbero y reserva directo: la solicitud llega por WhatsApp al studio.</p>
+    </div>
+    <div class="team-grid" id="teamGrid">
+      {CONFIG.barbers.map(b => (
+        <article class="barber reveal-up"><img src={b.img} alt={`${b.name} cortando en el studio`} style="object-position:50% 20%" loading="lazy" /><div class="tagname">{b.tag}</div>
+          <div class="bot"><span class="mono">{b.role}</span><h3>{b.name}</h3>
+            <div class="row"><span class="mono">Shenli crew</span><button class="btn btn-chrome" data-bookwith={b.id}>Reservar con {b.tag}</button></div></div></article>
+      ))}
+      <article class="barber reveal-up"><img src="/img/crew-hex.jpg" alt="Barbero del equipo Shenli trabajando en el studio" loading="lazy" /><div class="tagname">Crew</div>
+        <div class="bot"><span class="mono">El equipo</span><h3>Shenli crew</h3>
+          <div class="row"><span class="mono">Primer disponible</span><button class="btn btn-chrome" data-bookwith="any">Reservar</button></div></div></article>
+      <article class="barber reveal-up"><img src="/img/aspen-plaza.jpg" alt="Vista aérea de La Vega con Aspen Plaza" loading="lazy" /><div class="tagname">La Vega</div>
+        <div class="bot"><span class="mono">Dónde estamos</span><h3>{CONFIG.place}</h3>
+          <div class="row"><span class="mono">{CONFIG.city}, RD</span><a class="btn btn-chrome" href="#contacto">Cómo llegar</a></div></div></article>
+    </div>
+    <div class="ig-strip" id="igStrip">
+      {IG_THUMBS.map(n => <a href={INSTAGRAM} target="_blank" rel="noopener"><img src={`/img/${n}.jpg`} alt="Trabajo de Shenli Barber Studio en Instagram" loading="lazy" /></a>)}
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:10px"><span class="mono">@shenlibarberstudio · Kids cut · Taper · Fade · Beard</span><a class="btn btn-ghost magnetic" href={INSTAGRAM} target="_blank" rel="noopener">Síguenos en Instagram ↗</a></div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import { CONFIG, INSTAGRAM, INSTAGRAM_OWNER, YOUTUBE } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div><div class="tag">Cortes modernos & estilo personalizado</div><p class="mono" style="margin-top:14px">{CONFIG.shopName} · {CONFIG.address} · {CONFIG.city}, República Dominicana</p></div>
+      <div class="foot-links"><a href="#servicios">Servicios</a><a href="#lookbook">Lookbook</a><a href="#barbero">El barbero</a><a href="#reserva">Reservar</a><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram ↗</a><a href={INSTAGRAM_OWNER} target="_blank" rel="noopener">@shenli_barber ↗</a><a href={YOUTUBE} target="_blank" rel="noopener">YouTube ↗</a></div>
+    </div>
+  </div>
+  <div class="foot-big chrome-text" id="footBig">SHENLI</div>
+  <div class="wrap foot-bot"><span class="mono">© <span id="yr">{year}</span> {CONFIG.shopName}</span><span class="mono">WhatsApp {CONFIG.shopPhoneDisplay}</span></div>
+</footer>

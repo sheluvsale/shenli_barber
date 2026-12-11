@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { CONFIG, INSTAGRAM, INSTAGRAM_OWNER, YOUTUBE } from '../data/site.js';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'Shenli Barber Studio — La Vega, RD',
+  description = 'Shenli Barber Studio · La Vega, República Dominicana. Cortes modernos y estilo personalizado por Jose Abreu “Shenli”: fade, taper, barba, niños y trenzas. Reserva por WhatsApp.',
+} = Astro.props;
+
+// Datos estructurados para Google (BarberShop)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarberShop',
+  name: CONFIG.shopName,
+  telephone: CONFIG.shopPhoneTel,
+  image: new URL('/img/logo.jpg', Astro.site ?? Astro.url).href,
+  founder: { '@type': 'Person', name: 'Jose Abreu' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: CONFIG.address,
+    addressLocality: CONFIG.city,
+    addressCountry: 'DO',
+  },
+  sameAs: [INSTAGRAM, INSTAGRAM_OWNER, YOUTUBE],
+};
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/img/logo.jpg" />
+    <meta name="theme-color" content="#050705" />
+    <link rel="icon" type="image/jpeg" href="/img/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Kaushan+Script&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <div class="cur"><span></span></div><div class="cur-dot"></div>
+    <slot />
+    <div id="lightbox"><button class="x" aria-label="Cerrar">✕</button><img alt="" /><div class="lbcap"></div></div>
+    <div class="toast" id="toast"></div>
+  </body>
+</html>

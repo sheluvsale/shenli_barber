@@ -1,0 +1,23 @@
+---
+import { LOOKS } from '../data/site.js';
+---
+<!-- LOOKBOOK -->
+<section id="lookbook">
+  <div class="lb-pin">
+    <div class="lb-track" id="lbTrack">
+      <div class="lb-intro">
+        <div class="sec-num">03 — Lookbook</div>
+        <h2 class="h2">Cortes<br><span class="wet chrome-text">firmados</span></h2>
+        <p class="lead" style="margin-top:20px">Cortes reales, clientes reales, directo desde la silla del studio. Toca una foto para verla en grande.</p>
+      </div>
+      {LOOKS.map((l, i) => (
+        <figure class={l.wide ? 'lb-card wide' : 'lb-card'} data-full={l.src} data-name={l.name} data-cursor="ABRIR">
+          <div class="sprayname">{l.tag}</div>
+          <div class="im"><img src={l.src} alt={l.name} loading="lazy" /></div>
+          <figcaption class="cap"><b>{l.name}</b><span class="mono">{String(i + 1).padStart(2, '0')} · {l.by}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="lb-progress"><i id="lbProg"></i></div>
+  </div>
+</section>

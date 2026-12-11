@@ -1,0 +1,25 @@
+---
+import { SERVICES, ICONS } from '../data/site.js';
+---
+<!-- SERVICIOS -->
+<section id="servicios" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">01 — Servicios</div><h2 class="h2">El <span class="wet chrome-text">menú</span><br>del corte</h2></div>
+      <p class="lead">Cada servicio empieza con una consulta: forma de la cara, tipo de pelo y lo que buscas. Después la máquina, la tijera y la navaja hacen el resto.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid">
+      {SERVICES.map((s, i) => (i === 1 || i === 4) ? (
+        <article class="svc photo" data-svc={s.id} data-cursor="RESERVAR">
+          <img src={s.img} alt={s.name} loading="lazy" /><div class="glare"></div><span class="num">0{i + 1}</span>
+          <div class="inner"><h3>{s.name}</h3><p style="color:#ccc">{s.desc}</p><div class="meta"><span>{s.dur} min</span><span class="go">→</span></div></div>
+        </article>
+      ) : (
+        <article class="svc" data-svc={s.id} data-cursor="RESERVAR">
+          <div class="glare"></div><span class="num">0{i + 1}</span><div class="ico" set:html={ICONS[s.tool]} />
+          <h3>{s.name}</h3><p>{s.desc}</p><div class="meta"><span>{s.dur} min</span><span class="go">→</span></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

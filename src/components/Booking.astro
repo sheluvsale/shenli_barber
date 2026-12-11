@@ -1,0 +1,42 @@
+---
+import { CONFIG, SERVICES } from '../data/site.js';
+const barbers = [{ id: 'any', name: 'Primer disponible', role: 'El primer barbero libre', tag: 'SB' }, ...CONFIG.barbers];
+---
+<!-- RESERVA -->
+<section id="reserva" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">06 — Reservas</div><h2 class="h2">Reserva<br>tu <span class="wet chrome-text">silla</span></h2></div>
+      <p class="lead">4 pasos, 40 segundos. Elige servicio, barbero, día y hora: la solicitud sale por WhatsApp al studio ({CONFIG.shopPhoneDisplay}) y te confirman en el chat.</p>
+    </div>
+    <div class="book">
+      <div class="book-main">
+        <div class="steps" id="steps">
+          <button data-s="0" class="on"><i>1</i><span>Servicio</span></button>
+          <button data-s="1"><i>2</i><span>Barbero</span></button>
+          <button data-s="2"><i>3</i><span>Día y hora</span></button>
+          <button data-s="3"><i>4</i><span>Tus datos</span></button>
+          <button data-s="4"><i>✓</i><span>Confirmar</span></button>
+        </div>
+        <div class="pane on" data-p="0"><h3>¿Qué corte hacemos?</h3><p class="sub">Puedes elegir varios servicios: la duración se suma.</p><div class="opt-grid" id="optSvc">
+          {SERVICES.map(s => <button class="opt" data-v={s.id}><b>{s.name}</b><span>{s.dur} min</span><span>{s.desc}</span></button>)}
+        </div></div>
+        <div class="pane" data-p="1"><h3>¿Con quién?</h3><p class="sub">Elige tu barbero o el primero disponible.</p><div class="opt-grid" id="optBarber">
+          {barbers.map(b => <button class="opt" data-v={b.id}><div class="av">{b.id === 'any' ? 'SB' : b.tag[0]}</div><b>{b.name}</b><span>{b.role}</span></button>)}
+        </div></div>
+        <div class="pane" data-p="2"><h3>¿Cuándo?</h3><p class="sub" id="hoursNote">Próximos 21 días.</p><div class="dates" id="dates"></div><div id="slotWrap"></div></div>
+        <div class="pane" data-p="3"><h3>Tus datos</h3><p class="sub">Los necesita el barbero para confirmarte la cita.</p>
+          <form class="fields" id="form" novalidate>
+            <div class="field"><label for="fName">Nombre y apellido *</label><input id="fName" autocomplete="name" placeholder="Juan Pérez"><span class="err"></span></div>
+            <div class="field"><label for="fPhone">Teléfono / WhatsApp *</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="809 000 0000"><span class="err"></span></div>
+            <div class="field full"><label for="fNote">Notas para el barbero</label><textarea id="fNote" placeholder="Ej. skin fade alto, dejar 4 cm arriba, foto de referencia en IG…"></textarea></div>
+            <label class="consent full"><input type="checkbox" id="fOk"> Acepto que mis datos se usen solo para gestionar esta cita.</label>
+          </form>
+        </div>
+        <div class="pane" data-p="4" id="confirmPane"></div>
+        <div class="pane-nav"><button class="btn btn-ghost" id="prevB">← Atrás</button><button class="btn btn-chrome" id="nextB">Siguiente →</button></div>
+      </div>
+      <aside class="summary" id="summary"></aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import { INSTAGRAM_OWNER, YOUTUBE } from '../data/site.js';
+---
+<!-- EL BARBERO -->
+<section id="barbero" class="sec">
+  <div class="ch-ghost" aria-hidden="true">SHENLI</div>
+  <div class="wrap grid">
+    <div>
+      <div class="sec-num" style="color:#3b3b10">04 — El barbero</div>
+      <h2 class="h2">Jose Abreu<br><span class="wet">“Shenli”</span></h2>
+      <p class="big-q">Cortes modernos & estilo personalizado.</p>
+      <p class="mono">— @shenli_barber · Barbero estilista</p>
+      <p style="margin:26px 0 30px;max-width:480px;color:#222">Fundador de Shenli Barber Studio. Más de 28 mil personas siguen su trabajo en Instagram, y su silla ha viajado de La Vega a Colombia. Cada corte es una firma: limpio, preciso y hecho a tu medida.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#reserva" class="btn magnetic" data-bookwith="shenli" style="background:#050705;color:#7CFF3A">Reserva con Shenli</a>
+        <a href={INSTAGRAM_OWNER} target="_blank" rel="noopener" class="btn magnetic" style="border:1.5px solid #050705;color:#050705">Instagram ↗</a>
+        <a href={YOUTUBE} target="_blank" rel="noopener" class="btn magnetic" style="border:1.5px solid #050705;color:#050705">YouTube ↗</a>
+      </div>
+    </div>
+    <div class="ch-photo reveal-up">
+      <div class="im" data-cursor="VER"><img src="/img/jose-local.jpg" alt="Jose Abreu “Shenli” frente a su barbería" class="parallax-img"></div>
+      <div class="ball"><img src="/img/jose-avatar.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+    </div>
+  </div>
+</section>

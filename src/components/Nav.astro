@@ -1,0 +1,25 @@
+---
+import { CONFIG } from '../data/site.js';
+---
+<!-- NAV -->
+<nav class="top" id="nav">
+  <a href="#home" class="brand"><img src="/img/logo.jpg" alt="Shenli Barber Studio" style="border-radius:50%"><div><b>SHENLI</b><small>BARBER STUDIO · LA VEGA</small></div></a>
+  <div class="links">
+    <a href="#servicios">Servicios</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#barbero">El barbero</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#reserva" class="btn btn-chrome magnetic">Reservar</a>
+  </div>
+  <button class="burger" aria-label="Menú"><i></i><i></i></button>
+</nav>
+<div class="mmenu">
+  <a href="#servicios"><span>01</span>Servicios</a>
+  <a href="#herramientas"><span>02</span>Herramientas</a>
+  <a href="#lookbook"><span>03</span>Lookbook</a>
+  <a href="#barbero"><span>04</span>El barbero</a>
+  <a href="#reserva"><span>05</span>Reservar</a>
+  <a href="#contacto"><span>06</span>Contacto</a>
+  <div class="mono">{CONFIG.place} · {CONFIG.city}, RD · {CONFIG.shopPhoneDisplay}</div>
+</div>

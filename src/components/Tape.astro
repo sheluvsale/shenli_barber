@@ -1,0 +1,6 @@
+---
+interface Props { words: string[]; dark?: boolean }
+const { words, dark = false } = Astro.props;
+const loop = [...words, ...words];
+---
+<div class={dark ? 'tape dark' : 'tape'}><div class="track">{loop.map(w => <span>{w}<em>✦</em></span>)}</div></div>

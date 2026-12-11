@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Preloader from '../components/Preloader.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Tape from '../components/Tape.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Services from '../components/Services.astro';
+import Tools from '../components/Tools.astro';
+import Lookbook from '../components/Lookbook.astro';
+import Barbero from '../components/Barbero.astro';
+import Team from '../components/Team.astro';
+import Booking from '../components/Booking.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { TAPES } from '../data/site.js';
+---
+<Base>
+  <Preloader />
+  <Nav />
+  <main>
+    <Hero />
+    <Tape words={TAPES.light} />
+    <Manifesto />
+    <Services />
+    <Tape words={TAPES.dark} dark />
+    <Tools />
+    <Lookbook />
+    <Barbero />
+    <Team />
+    <Booking />
+    <Contact />
+  </main>
+  <Footer />
+  <a href="#reserva" class="btn btn-chrome fab">Reservar</a>
+</Base>
+
+<script>
+  import '../scripts/main.js';
+  import '../scripts/booking.js';
+  // Three.js en un chunk aparte, cargado después del resto de la página
+  import('../scripts/three-scenes.js');
+</script>

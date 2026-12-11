@@ -1,0 +1,25 @@
+---
+import { TOOLS } from '../data/site.js';
+const first = TOOLS[0];
+---
+<!-- HERRAMIENTAS 3D -->
+<section id="herramientas" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">02 — Las herramientas</div><h2 class="h2">Armas del<br><span class="wet chrome-text">oficio</span></h2></div>
+      <p class="lead">El arsenal de Shenli en 3D. Elige una herramienta, arrástrala para girarla y descubre cómo la usamos en tu cabeza.</p>
+    </div>
+    <div class="tools-stage">
+      <div class="tool-list" id="toolList">
+        {TOOLS.map((t, i) => (
+          <button class={i ? 'tool-btn' : 'tool-btn on'} data-tool={i}><span class="mono">0{i + 1}</span><div><b>{t.name}</b><div class="mono">{t.sub}</div></div></button>
+        ))}
+      </div>
+      <div class="stage-mid"><div class="ring"></div><canvas id="tools3d"></canvas><div class="drag-hint mono"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V5a2 2 0 1 1 4 0v6m0 0V4a2 2 0 1 1 4 0v7m0-2a2 2 0 1 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3 13a2 2 0 0 1 3.3-2.2L8 13"/></svg>Arrastra para girar</div></div>
+      <div class="tool-info" id="toolInfo">
+        <div class="mono" style="margin-bottom:10px">01 / 0{TOOLS.length}</div><h3 class="chrome-text">{first.title}</h3><p>{first.text}</p>
+        <div class="spec">{first.spec.map(([k, v]) => <div><span>{k}</span><span>{v}</span></div>)}</div>
+      </div>
+    </div>
+  </div>
+</section>
